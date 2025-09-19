@@ -1,0 +1,113 @@
+commit 4dad64286b612f9ea22a8d5028647f78be5a519b
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Thu Sep 18 00:39:52 2025 -0700
+
+    Removed another unnecessary method
+
+commit 3bfe3f59208bc6b53e88817e0aad7576a04d8aa5
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Wed Sep 17 22:25:32 2025 -0700
+
+    Removed unnecessary libraries
+
+commit f64febfa8baa600075158752939ec483e89d604b
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Wed Sep 17 22:25:06 2025 -0700
+
+    Fixed minor mistakes
+
+commit 65fd536762c593d6eca79a7671c9810aa4353f84
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 23:31:47 2025 -0700
+
+    Minor changes
+
+commit 1c5da48a9bc77510d06f48952bb2afc50f28f0d1
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 23:30:54 2025 -0700
+
+    Most likely final version of code barring small changes
+
+commit 1bd4457099028256145a198ab9ea4c7f51483295
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 23:06:48 2025 -0700
+
+    Most of hyperparameter tuning completed
+
+commit d8d8f78d8e06bd0ebbfd76c702e817eab8ff0219
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 22:56:17 2025 -0700
+
+    Updated to create a validation set from training set
+
+commit f1d9f162ae2321c2d151475c9be8582c38ac089c
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 01:39:00 2025 -0700
+
+    Changed to initially test on training set instead of test set
+
+commit 5e0507f3dc08d2c096bac87d09f5693bc4d89c77
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 01:22:56 2025 -0700
+
+    Initial model finalized and key metrics recorded
+
+commit 9a9e601ae25474f8653ded351279973233ee860f
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 00:53:40 2025 -0700
+
+    Importing further necessary libraries
+
+commit d73a8dcb306109c2107eb1168e866719bf53def2
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 00:50:33 2025 -0700
+
+    Split data set into training and testing set
+
+commit a6c2500c39c4375b85ff32ef01013814e955c17f
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 00:34:41 2025 -0700
+
+    Cleaned version of the data set
+
+commit f93c1b9bb8947e4e8ba23af1731fa69ea1ae5654
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 00:34:20 2025 -0700
+
+    Fully cleaned data and new data frame created
+
+commit d42296e27263d1b87825d2ea79c0c2a5b44ff14c
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Tue Sep 16 00:25:54 2025 -0700
+
+    Encoding of categorical variables complete
+
+commit a346527c5b42a0ac9cdda950471d69a926b2c1b2
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Sat Sep 13 21:05:47 2025 -0700
+
+    Start of preparing data for analysis
+
+commit f083c6f4e7e3594e4c770ab5375674d4957c8c9f
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Sat Sep 13 20:09:02 2025 -0700
+
+    Commit of medical data set
+
+commit e0700bb9e9fd38514b6196029f7db1237115313b
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Fri Sep 12 01:01:09 2025 -0700
+
+    Start of building code
+
+commit 50f478296db5a60a2aabb9d9a292763df87633ba
+Author: Hamza <hrazaq1@wgu.edu>
+Date:   Wed Sep 10 23:47:30 2025 -0700
+
+    Initial commit
+
+commit 4ae22de76ce7abac995b6783069fe52b30088a86
+Author: Emilio Miller <emilio.miller@siriusfederal.com>
+Date:   Mon Aug 5 22:33:05 2024 +0000
+
+    Update file README.md
