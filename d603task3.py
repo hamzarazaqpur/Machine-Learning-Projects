@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# In[74]:
+# In[45]:
 
 
 # Import essential libraries and functions
@@ -12,18 +12,18 @@ from scipy.signal import periodogram
 from statsmodels.tsa.seasonal import seasonal_decompose
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.stattools import adfuller
-from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import numpy as np
 
 
-# In[3]:
+# In[19]:
 
 
 # Load data frame
 df = pd.read_csv("medical_data.csv")
 
 
-# In[14]:
+# In[20]:
 
 
 # Plot the line graph visualizing the realization of the time series
@@ -35,7 +35,7 @@ plt.grid(True)
 plt.show()
 
 
-# In[15]:
+# In[5]:
 
 
 # Evaluate the stationarity of the time series using rolling mean and variance
@@ -48,21 +48,28 @@ plt.legend()
 plt.show()
 
 
-# In[16]:
+# In[21]:
 
 
 # Remove all duplicate rows from the data frame
 df.drop_duplicates(inplace=True)
 
 
-# In[17]:
+# In[22]:
 
 
 # Remove all rows with NA or missing values from the data frame
 df.dropna(inplace=True)
 
 
-# In[18]:
+# In[135]:
+
+
+# Export the new data frame to a .csv file
+df.to_csv('cleaned_medical_clean_task3.csv')
+
+
+# In[8]:
 
 
 # Split the data into training and testing set
@@ -118,7 +125,7 @@ plt.title("Partial Autocorrelation Function (PACF)")
 plt.show()
 
 
-# In[52]:
+# In[9]:
 
 
 # Use ADFuller test to determine d for the ARIMA model we will apply later
@@ -128,32 +135,31 @@ print("ADF Statistic:", result[0])
 print("p-value:", result[1])
 
 
-# In[53]:
+# In[23]:
 
 
 # Create ARIMA model that accounts for the trend in the data
 # p, d, q = 1, 1, 0 as determined previously
-model = ARIMA(train_df["Revenue"], order=(1,1,0))
+model = ARIMA(df["Revenue"], order=(1,1,0))
 fitted_model = model.fit()
 print(fitted_model.summary())
 
 
-# In[130]:
+# In[26]:
 
 
 # Perform an out-of-sample forecast using the derived ARIMA model
-# We will use the length of the testing set (147 days) + 90 days as the forecast length,
-# as that will forecast the revenue for the entirety of the test set and about 3 months after,
+# We will use 90 days as the forecast length,
+# as that will forecast the revenue for about 3 months after,
 # which allows us to compare how well the model does versus the actual future test values
 future_steps = 90
-forecast_steps = len(test_df) + future_steps
-forecast = fitted_model.get_forecast(steps=forecast_steps)   # 237-step ahead forecast
+forecast = fitted_model.get_forecast(steps=future_steps)   # 90-step ahead forecast
 forecast_mean = forecast.predicted_mean
 forecast_ci = forecast.conf_int(alpha=.05)
 forecast_df = forecast.summary_frame(alpha=0.05)  # 95% CI (alpha = 1 - CI)
 
 
-# In[133]:
+# In[41]:
 
 
 # Plot the results
@@ -170,7 +176,7 @@ plt.legend()
 plt.show()
 
 
-# In[134]:
+# In[32]:
 
 
 # Find the prediction intervals of the forecast
@@ -179,31 +185,29 @@ print("95% Prediction Interval:")
 print(forecast_pi)
 
 
-# In[85]:
+# In[49]:
 
 
-# Compare the predicted values with the actual test values, and evaluate the model
-y_pred = forecast.predicted_mean
+# Display Model Mean Absolute Error
+residuals = fitted_model.resid
+mae = np.mean(np.abs(residuals))
+print("Model Mean Absolute Error: ")
+print(mae)
 
-# Convert to aligned dataframe for easier comparison
-results = pd.DataFrame({
-    'actual': test_df['Revenue'],
-    'forecast': y_pred
-}, index=test_df.index)
+prediction = pd.DataFrame(fitted_model.predict(n_periods = 90),index=df.index)
+prediction.columns = ['Revenue']
 
-# Error metrics
-mae = mean_absolute_error(results['actual'], results['forecast'])
-mse = mean_squared_error(results['actual'], results['forecast'])
-rmse = np.sqrt(mse)
-mape = np.mean(np.abs((results['actual'] - results['forecast']) / results['actual'])) * 100
-
-print("MAE:", mae) # Mean absolute error
-print("MSE:", mse) # Mean squared error
-print("RMSE:", rmse) # Root mean squared error
-print("MAPE:", mape, "%") # Mean absolute percentage error (actual percent error of the model)
+# Generate and display R2_Score Function Results
+df['predicted_revenue'] = prediction
+print("R2 Score Function Results: ")
+print(r2_score(df['Revenue'], df['predicted_revenue']))
+train_df['predicted_revenue'] = prediction
+print(r2_score(train_df['Revenue'], train_df['predicted_revenue']))
+test_df['predicted_revenue'] = prediction
+print(r2_score(test_df['Revenue'], test_df['predicted_revenue']))
 
 
-# In[110]:
+# In[28]:
 
 
 # Perform an in-sample forecast using an ARIMA model that is trained on the entirety of the data set this time
@@ -212,12 +216,12 @@ print("MAPE:", mape, "%") # Mean absolute percentage error (actual percent error
 
 # First, create ARIMA model that accounts for the trend in the data (trained on the entirety of the data set)
 # p, d, q = 1, 1, 0 as determined previously
-model_is = ARIMA(train_df["Revenue"], order=(1,1,0))
+model_is = ARIMA(df["Revenue"], order=(1,1,0))
 fitted_model_is = model_is.fit()
 print(fitted_model_is.summary())
 
 
-# In[111]:
+# In[29]:
 
 
 # Get predictions for the test set period (in-sample prediction)
@@ -226,21 +230,22 @@ end_idx = len(train_df) + len(test_df) - 1
 predictions = fitted_model_is.predict(start=start_idx, end=end_idx)
 
 
-# In[112]:
+# In[30]:
 
 
 # Get prediction intervals for the test period
 predict_result = fitted_model_is.get_prediction(start=start_idx, end=end_idx)
 predict_ci = predict_result.conf_int(alpha=0.05)  # 95% confidence interval
+mean_prediction = predict_result.predicted_mean
 
 
-# In[121]:
+# In[31]:
 
 
 # Plot the visualization of the forecast of the final model vs the test set
 plt.figure(figsize=(14, 7))
 # Plot in-sample predictions
-plt.plot(test_df.index, predictions, 
+plt.plot(mean_prediction.index, mean_prediction, 
          label='In-Sample Predictions', color='green', 
          linewidth=1.5, linestyle='--', alpha=0.7)
 # Plot test data (actual values)
